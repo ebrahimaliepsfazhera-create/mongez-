@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MONGEZ Marketing Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary-blue: #0044cc;
+    --secondary-yellow: #FFD43B;
+    --light-blue: #e6eeff;
+    --dark-text: #222;
+    --light-text: #fff;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: #ffffff;
+    color: var(--dark-text);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+  
+  section {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  h1, h2, h3 {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  
+  h1 {
+    font-size: 42px;
+    font-weight: 700;
+  }
+  
+  h2 {
+    font-size: 32px;
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 15px;
+  }
+  
+  h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%);
+    width: 80px;
+    height: 4px;
+    background: var(--secondary-yellow);
+  }
+  
+  p, li {
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+  }
+  
+  .highlight {
+    color: var(--secondary-yellow);
+    font-weight: bold;
+    background: rgba(0, 68, 204, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  
+  .logo {
+    width: 180px;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+  
+  .cover {
+    background: linear-gradient(135deg, var(--primary-blue) 50%, var(--secondary-yellow) 50%);
+    color: var(--light-text);
+    text-align: center;
+    position: relative;
+  }
+  
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+    background-size: cover;
+  }
+  
+  .cover img.hero {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0.15;
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+  }
+  
+  .cover h1 {
+    color: var(--light-text);
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  
+  .cover h2 {
+    color: var(--light-text);
+    font-size: 28px;
+    font-weight: 400;
+  }
+  
+  .cover h2::after {
+    background: var(--light-text);
+  }
+  
+  .section-bg {
+    background-color: var(--light-blue);
+  }
+  
+  .content-container {
+    max-width: 900px;
+    width: 100%;
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  li {
+    position: relative;
+    padding-right: 25px;
+    margin-bottom: 12px;
+  }
+  
+  li::before {
+    content: '✓';
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--secondary-yellow);
+    font-weight: bold;
+    background: var(--primary-blue);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  
+  .objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+  
+  .objective-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  
+  .objective-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .objective-card h3 {
+    color: var(--primary-blue);
+    font-size: 22px;
+    margin-bottom: 15px;
+  }
+  
+  .objective-card p {
+    font-size: 16px;
+  }
+  
+  .marketing-mix {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  
+  .mix-item {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  
+  .mix-item h3 {
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+  
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 40px auto 0;
+  }
+  
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+    width: 4px;
+    height: 100%;
+    background: var(--primary-blue);
+  }
+  
+  .timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    width: 45%;
+  }
+  
+  .timeline-item:nth-child(odd) {
+    right: 0;
+  }
+  
+  .timeline-item:nth-child(even) {
+    left: 55%;
+  }
+  
+  .timeline-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+  
+  .timeline-content h3 {
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+    font-size: 20px;
+  }
+  
+  .kpi-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  
+  .kpi-item {
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+  
+  .kpi-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+  }
+  
+  .visual-concepts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+  }
+  
+  .concept-card {
+    flex: 1;
+    min-width: 250px;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    text-align: center;
+    border-top: 4px solid var(--secondary-yellow);
+  }
+  
+  .concept-card h3 {
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    font-size: 20px;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 18px;
+    background: var(--primary-blue);
+    color: var(--light-text);
+  }
+  
+  .nav-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    padding: 15px 0;
+  }
+  
+  .nav-menu {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .nav-menu li {
+    margin: 0 15px;
+  }
+  
+  .nav-menu a {
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.3s;
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  
+  .nav-menu a:hover {
+    color: var(--secondary-yellow);
+    background: rgba(0, 68, 204, 0.1);
+  }
+  
+  .progress-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    z-index: 1001;
+  }
+  
+  .progress-bar {
+    height: 4px;
+    background: var(--secondary-yellow);
+    width: 0%;
+    transition: width 0.3s;
+  }
+  
+  @media (max-width: 768px) {
+    section {
+      padding: 40px 20px;
+    }
+    
+    h1 {
+      font-size: 36px;
+    }
+    
+    h2 {
+      font-size: 28px;
+    }
+    
+    .timeline::before {
+      right: 30px;
+    }
+    
+    .timeline-item {
+      width: 100%;
+      padding-right: 70px;
+      padding-left: 0;
+    }
+    
+    .timeline-item:nth-child(even) {
+      left: 0;
+    }
+    
+    .nav-menu {
+      flex-wrap: wrap;
+    }
+    
+    .nav-menu li {
+      margin: 5px 10px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  
+  <nav class="nav-container">
+    <ul class="nav-menu">
+      <li><a href="#vision">الرؤية والرسالة</a></li>
+      <li><a href="#audience">الجمهور المستهدف</a></li>
+      <li><a href="#positioning">التموضع</a></li>
+      <li><a href="#objectives">الأهداف</a></li>
+      <li><a href="#marketing-mix">المزيج التسويقي</a></li>
+      <li><a href="#calendar">الخطة الزمنية</a></li>
+      <li><a href="#kpis">مؤشرات الأداء</a></li>
+      <li><a href="#visuals">الهوية البصرية</a></li>
+    </ul>
+  </nav>
+
+  <section class="cover">
+    <img src="team_mongez.jpg" alt="فريق منجز" class="hero" />
+    <div class="cover-content">
+      <img src="mongez_logo.png" alt="شعار منجز" class="logo" />
+      <h1>منجز | MONGEZ</h1>
+      <h2>عيش منظم، فكر بإبداع، وأنجز بذكاء</h2>
+    </div>
+  </section>
+
+  <section id="vision">
+    <div class="content-container">
+      <h2>الرؤية والرسالة</h2>
+      <div class="objectives-grid">
+        <div class="objective-card">
+          <h3>الرؤية (Vision)</h3>
+          <p>أن نصبح العلامة العربية الأولى في مجال التخطيط والإنتاجية التي تغيّر طريقة تعامل الأفراد مع وقتهم وأهدافهم.</p>
+        </div>
+        <div class="objective-card">
+          <h3>الرسالة (Mission)</h3>
+          <p>تمكين الشباب من إدارة وقتهم وتحقيق أهدافهم من خلال منتجات عملية ومحتوى تحفيزي واقعي.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="audience" class="section-bg">
+    <div class="content-container">
+      <h2>الجمهور المستهدف</h2>
+      <ul>
+        <li>طلاب الجامعات (18–23 سنة)</li>
+        <li>الخريجين الجدد والموظفين في بداية حياتهم المهنية</li>
+        <li>محبي التنمية الذاتية والإنتاجية</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="positioning">
+    <div class="content-container">
+      <h2>التموضع والرسالة الرئيسية</h2>
+      <p><span class="highlight">منجز</span> هو البراند العربي الأول اللي بيحوّل فكرة الإنجاز من تنظير إلى تطبيق عملي واقعي.</p>
+      <p><strong>الرسالة:</strong> عيش منظم، فكر بإبداع، وأنجز بذكاء.</p>
+    </div>
+  </section>
+
+  <section id="objectives" class="section-bg">
+    <div class="content-container">
+      <h2>الأهداف التسويقية</h2>
+      <div class="objectives-grid">
+        <div class="objective-card">
+          <h3>زيادة المبيعات</h3>
+          <p>زيادة المبيعات بنسبة 30% خلال 6 شهور.</p>
+        </div>
+        <div class="objective-card">
+          <h3>بناء المجتمع</h3>
+          <p>بناء مجتمع فعّال من الشباب الطموح.</p>
+        </div>
+        <div class="objective-card">
+          <h3>تعزيز الولاء</h3>
+          <p>تعزيز الولاء للعلامة التجارية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="marketing-mix">
+    <div class="content-container">
+      <h2>المزيج التسويقي (4Ps)</h2>
+      <div class="marketing-mix">
+        <div class="mix-item">
+          <h3>المنتج (Product)</h3>
+          <p>أدوات تخطيط ملموسة ورقمية + محتوى ملهم.</p>
+        </div>
+        <div class="mix-item">
+          <h3>السعر (Price)</h3>
+          <p>تسعير متوسط مناسب للطلبة.</p>
+        </div>
+        <div class="mix-item">
+          <h3>المكان (Place)</h3>
+          <p>الموقع الإلكتروني + السوشيال ميديا + الجامعات.</p>
+        </div>
+        <div class="mix-item">
+          <h3>الترويج (Promotion)</h3>
+          <p>حملات تفاعلية + Influencers + Awareness Ads.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calendar" class="section-bg">
+    <div class="content-container">
+      <h2>الخطة الزمنية (6 شهور)</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>المرحلة 1: Awareness</h3>
+            <p>اعرف منجز (الشهر 1–2)</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>المرحلة 2: Engagement</h3>
+            <p>خليك جزء من الرحلة (الشهر 3–4)</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-content">
+            <h3>المرحلة 3: Conversion</h3>
+            <p>من متابع لعميل (الشهر 5–6)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kpis">
+    <div class="content-container">
+      <h2>مؤشرات الأداء الرئيسية</h2>
+      <div class="kpi-container">
+        <div class="kpi-item">
+          <div class="kpi-value">+50%</div>
+          <p>Reach & Impressions</p>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">≥ 8%</div>
+          <p>Engagement Rate</p>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">+30%</div>
+          <p>Sales</p>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-value">≥ 1000</div>
+          <p>Community Members</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visuals" class="section-bg">
+    <div class="content-container">
+      <h2>الهوية البصرية والمفاهيم الرئيسية</h2>
+      <p>ألوان: أزرق × أصفر × أبيض</p>
+      <p>ستايل بصري: Clean – Youthful – Motivational</p>
+      
+      <div class="visual-concepts">
+        <div class="concept-card">
+          <h3>"الوقت مش عدوك"</h3>
+          <p>فكرة تعزز العلاقة الإيجابية مع الوقت</p>
+        </div>
+        <div class="concept-card">
+          <h3>"ابدأ صغير – كبر مع منجز"</h3>
+          <p>تشجيع على البدء بالخطوات البسيطة</p>
+        </div>
+        <div class="concept-card">
+          <h3>"كل خطة بتبدأ بخط"</h3>
+          <p>تذكير بأهمية البدء الفعلي</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>#خليك_منجز | MONGEZ.COM</p>
+  </footer>
+
+  <script>
+    // شريط التقدم
+    window.onscroll = function() {
+      updateProgressBar();
+    };
+    
+    function updateProgressBar() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById("progressBar").style.width = scrolled + "%";
+    }
+    
+    // تأثيرات التمرير السلس
+    document.querySelectorAll('.nav-menu a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetSection = document.querySelector(targetId);
+        window.scrollTo({
+          top: targetSection.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
